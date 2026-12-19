@@ -17,10 +17,9 @@ npx serve .
 - `js/main.js` — navigation, modals, gallery, inspiration slider
 - `images/` — logo, gallery, inspiration slides, QR code
 
-## GitHub Pages (optional)
+## Live site
 
-1. Repo **Settings** → **Pages**
-2. Source: **Deploy from a branch**
-3. Branch: `main` / folder: `/ (root)`
+- Custom domain: [https://zoraizschool.com](https://zoraizschool.com)
+- GitHub Pages: [https://zoraizschool.github.io/zoraiz-school/](https://zoraizschool.github.io/zoraiz-school/)
 
-Site URL: `https://zoraizschool.github.io/zoraiz-school/`
+Publishing source: branch `main`, folder `/ (root)`. DNS for the apex domain uses GitHub Pages A records; `www` is a CNAME to `zoraizschool.github.io`.
