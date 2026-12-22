@@ -621,27 +621,35 @@
             </div>
           </div>
           <div class="col-lg-7 reveal">
-            <form id="contactForm" class="inquiry-form">
+            <form id="contactForm" class="inquiry-form" action="https://formsubmit.co/ajax/zoraizschool@gmail.com" method="POST">
               <h2>Send an Inquiry</h2>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label" for="name">Parent / Visitor Name</label>
-                  <input class="form-control" id="name" name="name" type="text" placeholder="Your name" required>
+                  <input class="form-control" id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="phone">Phone Number</label>
-                  <input class="form-control" id="phone" name="phone" type="tel" placeholder="Your phone number" required>
+                  <input class="form-control" id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="student">Student Name</label>
                   <input class="form-control" id="student" name="student" type="text" placeholder="Student name">
                 </div>
+                <div class="inquiry-honeypot" aria-hidden="true">
+                  <label for="website">Website</label>
+                  <input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" name="_subject" value="New enquiry — Zoraiz English & Islamic School">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
                 <div class="col-12">
                   <label class="form-label" for="message">Message</label>
-                  <textarea class="form-control" id="message" name="message" placeholder="How can we help?"></textarea>
+                  <textarea class="form-control" id="message" name="message" placeholder="How can we help?" required></textarea>
                 </div>
                 <div class="col-12">
                   <button class="btn btn-primary" type="submit">Send Inquiry</button>
+                  <p class="inquiry-status" id="contactFormStatus" role="status" hidden></p>
                 </div>
               </div>
             </form>

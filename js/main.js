@@ -252,10 +252,41 @@ if (admissionForm) {
 }
 
 const contactFormEl = document.getElementById("contactForm");
+const contactFormStatus = document.getElementById("contactFormStatus");
 if (contactFormEl) {
-  contactFormEl.addEventListener("submit", (event) => {
+  contactFormEl.addEventListener("submit", async (event) => {
     event.preventDefault();
-    alert("Thank you for contacting Zoraiz English & Islamic School. Connect this form to your email/CRM before publishing.");
+    const submitBtn = contactFormEl.querySelector('button[type="submit"]');
+    const setStatus = (text, kind) => {
+      if (!contactFormStatus) return;
+      contactFormStatus.hidden = !text;
+      contactFormStatus.textContent = text;
+      contactFormStatus.classList.remove("is-success", "is-error", "is-pending");
+      if (kind) contactFormStatus.classList.add(`is-${kind}`);
+    };
+
+    setStatus("Sending your enquiry…", "pending");
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/zoraizschool@gmail.com", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: new FormData(contactFormEl),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(result.message || "Could not send enquiry.");
+      }
+      contactFormEl.reset();
+      setStatus("Thank you. Your enquiry has been sent to the school. We will contact you soon.", "success");
+    } catch (error) {
+      setStatus("Could not send right now. Please call +91 81694 16100 or email zoraizschool@gmail.com.", "error");
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 

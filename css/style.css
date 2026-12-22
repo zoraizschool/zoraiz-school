@@ -1036,6 +1036,24 @@ h3 { font-size: 1.22rem; font-weight: 800; color: var(--navy); }
 
 .inquiry-form h2 { font-size: 1.7rem; margin-bottom: 22px; color: var(--navy); }
 
+.inquiry-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inquiry-status {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.inquiry-status.is-success { color: var(--green); }
+.inquiry-status.is-error { color: #b42318; }
+.inquiry-status.is-pending { color: var(--navy); }
+
 .school-map {
   margin-top: 36px;
 }
