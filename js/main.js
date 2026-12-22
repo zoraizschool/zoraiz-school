@@ -269,7 +269,7 @@ if (contactFormEl) {
     if (submitBtn) submitBtn.disabled = true;
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/zoraizschool@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/maazq35@gmail.com", {
         method: "POST",
         headers: {
           Accept: "application/json",
